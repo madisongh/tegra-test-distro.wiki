@@ -79,4 +79,4 @@ The configuration described above directly uses the S3-hosted mirrors during bui
 The best solution will depend on your network connectivity, the geographic distribution of your developers, budget, etc.
 
 # Lifecycle rules
-Consider using S3 lifecycle rules to help with managing the S3 bucket storage.  For this distro, I set a 1 year lifecycle on downloads and a 30-day lifecycle on sstate artifacts.
+Consider using S3 lifecycle rules to help with managing the S3 bucket storage.  For this distro, I set a 1 year lifecycle on downloads and a 30-day lifecycle on sstate artifacts, with expired objects getting permanently deleted.
