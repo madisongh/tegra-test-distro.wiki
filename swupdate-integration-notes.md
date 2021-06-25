@@ -17,12 +17,13 @@ Features:
 * Support for delta updates using `rdiff`
 
 As a framework, swupdate provides components that can be used to implement an update system, but isn't really ready
-to use "out of the box." It is general enough to support full A/B updates, a single rootfs with an update/recovery image,
-or A/B combined with a fallback recovery/rescue image. It can also support combined updates of a main system with
-subsystems (having their own CPUs) in a single package, with the swupdate instance on the main CPU forwarding update
-packages for installation by swupdate instances on the subsystem CPUs. There is also support for handling updates of
-microcontrollers connected by UARTs, various types of flash devices, formatting/partitioning storage devices, and
-other features that would make swupdate suitable for complete initialization of an embedded system as well as updates.
+to use "out of the box." It is general enough to support full A/B updates (called "dual-copy" in the documentation),
+a single rootfs with an update/recovery image, or A/B combined with a fallback recovery/rescue image. It can also support
+combined updates of a main system with subsystems (having their own CPUs) in a single package, with the swupdate instance
+on the main CPU forwarding update packages for installation by swupdate instances on the subsystem CPUs. There
+is also support for handling updates of microcontrollers connected by UARTs, various types of flash devices,
+formatting/partitioning storage devices, and other features that make swupdate general enough to support a wide
+variety of embedded systems.
 
 Streamed updates are supported by enabling `install-directly` for an image in the package control file (called `sw-description`).
 I did not test delta update (`rdiff`) support.
@@ -45,7 +46,7 @@ package supplied by the program and sent via the IPC channel) and collect update
 
 * Implemented in [tegra-test-distro](https://github.com/madisongh/tegra-test-distro), a fork of the OE4T demo distro.
 * Experimented with t186 (TX2) and t194 (Xavier) machines only.
-* Implemented "symmetric" (A/B) updates only.
+* Implemented "dual-copy" (A/B) updates only.
 
 I used custom flash layouts for each platform tested, similar to the layouts used for Mender integration in
 the demo distro. I was able to create builds that supported swupdate, Mender, and RAUC in parallel within a single
