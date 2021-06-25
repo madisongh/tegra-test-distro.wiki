@@ -23,8 +23,8 @@ to be updated. RAUC does have "experimental" support for using [casync](https://
 streamed update support and delta updates.
 
 The RAUC project does not supply a back-end deployment server. They do supply (as separate programs) clients that interface
-with [Eclipse hawkBit](https://www.eclipse.org/hawkbit/), an open-source IoT device management and update framework. I did
-not set up a hawkBit server, so I did not exercise that interface.
+with [Eclipse hawkBit](https://www.eclipse.org/hawkbit/), an open-source IoT device management and update framework. I tested
+the C language `rauc-hawkbit-updater` client, and it worked as advertised.
 
 # Integration experiments
 
