@@ -48,8 +48,8 @@ package supplied by the program and sent via the IPC channel) and collect update
 * Experimented with t186 (TX2) and t194 (Xavier) machines only.
 * Implemented "dual-copy" (A/B) updates only.
 
-I used custom flash layouts for each platform tested, similar to the layouts used for Mender integration in
-the demo distro. I was able to create builds that supported swupdate, Mender, and RAUC in parallel within a single
+I used custom flash layouts for each platform tested, identical to the layouts I have used for RAUC and Mender
+integration testing. I was able to create builds that supported swupdate, Mender, and RAUC in parallel within a single
 image.
 
 # Bootloader integration - t186/t194
