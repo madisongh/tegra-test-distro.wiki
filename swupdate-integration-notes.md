@@ -106,10 +106,23 @@ that uniquely identifies a client, adding the target token (which I manually ins
 enrolling the it via hawkBit's management UI), and passing the `-c` option to indicate the current update state based on the value
 of the `ustate` boot variable, so that after an update and reboot, a success or failure message would be sent to the hawkBit server.
 
+# General server support
+As an alternative to hawkBit, swupdate also supports communicating with a "general" HTTP server for checking available updates.
+The protocol used is very simple, and it was easy to put together a basic server to test the protocol used.
+
+# Delta update support
+Support for delta updates was recently (as of Jan 2022) added to the code base.  With some patches to the [zchunk](https://github.com/madisongh/zchunk) package and to [swupdate](https://github.com/madisongh/swupdate) itself, I was able to
+get get delta updates working. It worked reliably, and the amount of data needing to be downloaded from the server was greatly
+reduced, as expected, for small updates.  Installation time (copying data from one partition to the other, interleaved with the downloaded
+difference chunks) was not unreasonable, taking about 3 minutes to install a 5.8GB ext4 filesystem image. This is about the same amount
+of time it took for installing a full image (using compressed ext4, about 2GB compressed for the 5.8GB filesystem) over a LAN.  For cloud-hosted updates, however, the reduced network traffic would be a big win.
+
 # Performance
-I did not run extensive performance tests, but in general, updates felt slower than with either Mender or RAUC. swupdate appears
-to have correctness and a small footprint as primary design goals, rather than high performance. Update progress reporting suffers
-from misleading indications and long pauses, similar to both RAUC and Mender, for the relatively large rootfs updates we have on
+I did not run extensive performance tests, but in general, updates using compressed ext4 filesystem images felt slower than with either Mender or RAUC (which also use that format). Switching to a compressed tarball and formatting the targeted partition improved
+installation time to be comparable to Mender for a 5.8GB ext4 filesystem image.  Artifact sizes were also comparable, coming in at
+just over 2GB for both swupdate and Mender.
+
+swupdate appears to have correctness and a small footprint as primary design goals, rather than high performance. Update progress reporting suffers from misleading indications and long pauses, similar to both RAUC and Mender, for the relatively large rootfs updates we have on
 the Tegra platforms.
 
 # Concluding notes
@@ -121,3 +134,5 @@ the `meta-swupdate` recipes and bbclass files, and combing through the source co
 of the `sw-description` file are particularly confusing, since the configuration language is general enough to cover a wide
 variety of use cases. The tools are there to provide the basis for an update system, but as the documentation clearly states
 up front, it is up to the developer/integrator to design that update system based on the specific needs of the project/product.
+
+After that steep learning curve, however, swupdate is very flexible and performs its basic functions reliably.
