@@ -20,7 +20,7 @@ To enable the replacement fetcher, add
 
 to your build configuration.
 
-If users need to specify AWS configuration and credential information in environment variables, they should add the variables to the `BB_ENV_EXTRAWHITE` environment variable setting as part of their build setup or shell profile:
+If users need to specify AWS configuration and credential information in environment variables, they should add the variables to the `BB_ENV_EXTRAWHITE` (for kirkstone and later OE-Core branches, `BB_ENV_PASSTHROUGH_ADDITIONS`) environment variable setting as part of their build setup or shell profile:
 
     BB_ENV_EXTRAWHITE="AWS_CONFIG_FILE AWS_PROFILE AWS_ACCESS_KEY_ID AWS_SECRET_ACCESS_KEY AWS_SHARED_CREDENTIALS_FILE AWS_SESSION_TOKEN AWS_DEFAULT_REGION"
 
