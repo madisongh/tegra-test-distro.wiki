@@ -8,7 +8,7 @@ OE-Core has rudimentary support for fetching artifacts from S3 via the `s3://` f
 
 This distro includes two Python modules that provide a drop-in replacement of the `s3://` fetcher with one that uses the **boto3** Python package directly. The [s3session](https://github.com/madisongh/tegra-test-distro/blob/master/layers/meta-testdistro/lib/oeaws/s3session.py)
 module keeps a persistent S3 session within a running bitbake thread, allowing a session context to be reused for multiple transactions.
-The [botos3fetcher](https://github.com/madisongh/tegra-test-distro/blob/master/layers/meta-testdistro/lib/oeaws/botos3fetcher.py) module replaces the default `s3://` fetcher with an implementation that uses `s3session`.
+The [botos3fetcher](https://github.com/OE4T/tegra-demo-distro/blob/master/layers/meta-demo-ci/lib/oeaws/botos3fetcher.py) module replaces the default `s3://` fetcher with an implementation that uses `s3session`.
 
 ### Prerequisites
 The Python environment under which you run **bitbake** must have the **boto3** package installed.
@@ -29,7 +29,7 @@ Populating mirrors from CI automated builders is typically handled in one of two
 * Directly serving the SSTATE_DIR and DL_DIR areas written to by the builders via NFS, or
 * Periodically syncing (or running a post-build syncing script) the SSTATE_DIR/DL_DIR trees to the mirror
 
-The implementation in this distro instead adds a bbclass file called [sstate_mirror_update.bbclass](https://github.com/madisongh/tegra-test-distro/blob/master/layers/meta-testdistro/classes/sstate_mirror_update.bbclass) that implements the mirror replication by adding `postfuncs` hooks to the `do_fetch` tasks and each of the tasks in the `SSTATETASKS` variable to make a second copy of any downloaded file (for `do_fetch`) or created sstate package (for shared state tasks) at a mirror location. This permits a mirror to be populated on the fly as artifacts get added, without having to use NFS to serve the mirror.
+The implementation in this distro instead adds a bbclass file called [mirror_updates.bbclass](https://github.com/OE4T/tegra-demo-distro/blob/master/layers/meta-demo-ci/classes/mirror_updates.bbclass) that implements the mirror replication by adding `postfuncs` hooks to the `do_fetch` tasks and each of the tasks in the `SSTATETASKS` variable to make a second copy of any downloaded file (for `do_fetch`) or created sstate package (for shared state tasks) at a mirror location. This permits a mirror to be populated on the fly as artifacts get added, without having to use NFS to serve the mirror.
 
 The bbclass supports both local (`file://`) and S3 (`s3://`) URIs for the mirror location to copy to. The main reason to use this approach in AWS is to reduce costs by eliminating the need for expensive persistent EC2 volume storage to hold all of the downloads and/or sstate artifacts - CI builders can use only ephemeral storage (or much smaller EC2 volumes, just large enough for temporary use during builds), and instead use much cheaper S3 for mass storage of downloads/sstate.
 
@@ -71,7 +71,7 @@ You can either use IAM access keys or IAM roles with appropriate permissions pol
 # Alternatives for using S3-hosted mirrors
 The configuration described above directly uses the S3-hosted mirrors during builds. Some alternatives are:
 
-* Have users periodically use `aws s3 sync --delete` to synchronize the S3-hosted mirror to local disk.  This would provide faster access to the mirror during their builds (particularly with slow Internet links), at the expensive of needing additional local storage to hold the mirror contents, plus the periodic sync time.
+* Have users periodically use `aws s3 sync --delete` to synchronize the S3-hosted mirror to local disk.  This would provide faster access to the mirror during their builds (particularly with slow Internet links), at the expense of needing additional local storage to hold the mirror contents, plus the periodic sync time.
 * Sync the mirror contents to a server on your local network that then serves the mirrors via NFS to local users.
 * Use an AWS Storage Gateway appliance to provide local access to the S3-hosted mirrors (if you can afford it).
 * Serve the S3 buckets via http/https
