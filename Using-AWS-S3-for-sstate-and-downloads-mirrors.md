@@ -37,9 +37,9 @@ The bbclass supports both local (`file://`) and S3 (`s3://`) URIs for the mirror
 
 CI builders should include the following in their build configuration:
 
-    INHERITS += sstate_mirror_update"    
+    INHERIT:append = " sstate_mirror_update"    
 
-Alternatively, the above could be added to the distro configuration.
+Use `:append` here to ensure that the bbclass is processed after `sstate.bbclass`. Alternatively, the above could be added to the distro configuration (e.g., to the INHERIT_DISTRO setting, after `sstate`).
 
 CI builders that will be populating the downloads mirror should also have the following in their build configuration:
 
@@ -60,7 +60,7 @@ substituting the bucket name and prefix for your sstate mirror location in the U
 CI builders and any users that need to use the S3-hosted mirrors should have the following in their build configuration:
 
     SOURCE_MIRROR_URL = "s3://bucket/..."
-    INHERITS += "own-mirrors"
+    INHERIT += "own-mirrors"
     SSTATE_MIRRORS = "file://.* s3://bucket/.../PATH;downloadfilename=PATH"
 
 With the first SOURCE_MIRROR_URL pointing at the path to the downloads mirror location, and the SSTATE_MIRRORS URL pointing at the path to the shared state mirror.
